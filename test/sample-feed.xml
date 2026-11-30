@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>Jobs</title>
+<item>
+  <title>Junior Python Developer в Acme</title>
+  <link>https://example.com/vacancies/1/</link>
+  <guid isPermaLink="true">https://example.com/vacancies/1/</guid>
+  <description>&lt;p&gt;Шукаємо &lt;b&gt;Python&lt;/b&gt; розробника.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;FastAPI&lt;/li&gt;&lt;/ul&gt;</description>
+</item>
+<item>
+  <title><![CDATA[Senior Go Engineer & Co]]></title>
+  <link>https://example.com/vacancies/2/</link>
+  <description><![CDATA[<p>5+ years Go</p>]]></description>
+</item>
+</channel></rss>
