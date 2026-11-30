@@ -7,7 +7,7 @@
 //   node index.js --limit 5        # оцінити не більше 5 нових вакансій
 //   node index.js --test-telegram  # лише перевірити зв'язок із ботом
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -27,6 +27,17 @@ function requireEnv(...names) {
   if (missing.length)
     throw new Error(`Немає ${missing.join(', ')} у змінних середовища.`);
   return names.map((n) => process.env[n]);
+}
+
+// CV: зі змінної середовища CV (так у GitHub Actions, щоб CV не лежало в публічному репозиторії)
+// або з локального cv.md, якого немає в git.
+function loadCv() {
+  if (process.env.CV) return process.env.CV;
+  const file = join(ROOT, 'cv.md');
+  if (existsSync(file)) return readFileSync(file, 'utf8');
+  throw new Error(
+    'Немає CV. Скопіюй cv.example.md у cv.md і заповни, або задай змінну середовища CV.',
+  );
 }
 
 function telegramFromEnv() {
@@ -74,7 +85,7 @@ async function main() {
     complete: createLlm(config.provider, apiKey),
     model: config.model,
     fallbackModel: config.fallbackModel,
-    cv: readFileSync(join(ROOT, 'cv.md'), 'utf8'),
+    cv: loadCv(),
     preferences: config.preferences,
     signal,
   });
